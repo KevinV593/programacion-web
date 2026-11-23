@@ -1,3 +1,6 @@
 [submodule "perfil-profesional"]
 	path = perfil-profesional
 	url = https://github.com/KevinV593/perfil-profesional.git
+[submodule "gestor-tareas"]
+	path = gestor-tareas
+	url = https://github.com/AndreaEst0/gestor-tareas.git
