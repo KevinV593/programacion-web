@@ -1,3 +1,45 @@
-.invalido {
-    
+.fila-campos {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.grupo {
+    display: flex;
+    flex-direction: column;
+}
+
+input {
+    padding: 3px 5px;
+    border: 1px solid #767676;
+    outline: none;
+}
+
+/* Clase que pinta el rectángulo de color rojo cuando está mal o vacío */
+input.invalido {
+    border: 2px solid red;
+    background-color: #ffe6e6;
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+button {
+    padding: 3px 8px;
+    cursor: pointer;
+}
+
+table {
+    margin-top: 15px;
+    border-collapse: collapse;
+    width: 600px;
+}
+
+th, td {
+    border: 1px solid #767676;
+    padding: 5px 8px;
+    text-align: left;
 }
