@@ -8,7 +8,13 @@ boton.addEventListener("click", cargarUsuarios);
 
 function cargarUsuarios() {
     fetch(url)
-        .then(respuesta => respuesta.json())
+        .then(respuesta => {
+            if (!respuesta.ok) {
+                throw new Error("Error HTTP: " + respuesta.status);
+            }
+
+            return respuesta.json();
+        })
         .then(datos => {
             contenedor.innerHTML = "";
             totalUsuarios.textContent = `Total de usuarios: ${datos.length}`;
@@ -32,5 +38,12 @@ function cargarUsuarios() {
 
                 contenedor.appendChild(tarjeta);
             });
+        })
+        .catch(error => {
+            console.error("Error al consumir la API:", error);
+
+            contenedor.innerHTML = "<p>No fue posible cargar los usuarios.</p>";
+
+            totalUsuarios.textContent = "Total de usuarios: 0";
         });
 }
