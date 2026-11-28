@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORMULARIO</title>
+    <link rel="stylesheet" href="./estilos.css">
+</head>
+<body>
+    <form id="formRegistro" novalidate>
+        <div class="fila-campos">
+            <div class="grupo">
+                <input id="nombre" type="text" placeholder="Ingrese su nombre">
+                <span id="error-nombre" class="error"></span>
+            </div>
+
+            <div class="grupo">
+                <input id="correo" type="email" placeholder="Ingrese su correo">
+                <span id="error-correo" class="error"></span>
+            </div>
+
+            <div class="grupo">
+                <input id="edad" type="number" placeholder="Ingrese su edad">
+                <span id="error-edad" class="error"></span>
+            </div>
+
+            <div class="grupo">
+                <input id="codigo" type="text" maxlength="11" placeholder="Ingrese su codigo">
+                <span id="error-codigo" class="error"></span>
+            </div>
+
+            <button type="submit">Guardar</button>
+        </div>
+        <p id="mensaje"></p>
+    </form>
+
+    <table id="tablaRegistros">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Edad</th>
+                <th>Código</th>
+            </tr>
+        </thead>
+        <tbody id="cuerpoTabla"></tbody>
+    </table>
+
+    <script src="./script.js"></script>
+</body>
+</html>
