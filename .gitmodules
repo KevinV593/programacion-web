@@ -1,6 +1,6 @@
 [submodule "perfil-profesional"]
-	path = perfil-profesional
+	path = parcial-01/perfil-profesional
 	url = https://github.com/KevinV593/perfil-profesional.git
 [submodule "gestor-tareas"]
-	path = gestor-tareas
+	path = parcial-02/gestor-tareas
 	url = https://github.com/AndreaEst0/gestor-tareas.git
