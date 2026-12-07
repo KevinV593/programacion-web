@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directorio de usuarios - CRUD</title>
+    <link rel="stylesheet" href="./css/estilos.css">
+    <script src="./js/app.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Directorio de usuarios</h1>
+        <p>Gestión de usuarios mediante una API REST pública</p>
+    </header>
+
+    <main>
+
+        <!-- Formulario de registro y edición -->
+        <section class="seccion-formulario">
+
+            <h2 id="tituloFormulario">Registrar usuario</h2>
+
+            <form id="formUsuario">
+
+                <input type="hidden" id="usuarioId">
+
+                <div class="campo">
+                    <label for="nombre">Nombre completo:</label>
+                    <input type="text" id="nombre" required>
+                </div>
+
+                <div class="campo">
+                    <label for="username">Nombre de usuario:</label>
+                    <input type="text" id="username" required>
+                </div>
+
+                <div class="campo">
+                    <label for="email">Correo electrónico:</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="campo">
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" required>
+                </div>
+
+                <div class="campo">
+                    <label for="ciudad">Ciudad:</label>
+                    <input type="text" id="ciudad" required>
+                </div>
+
+                <div class="campo">
+                    <label for="sitioWeb">Sitio web:</label>
+                    <input type="text" id="sitioWeb" required>
+                </div>
+
+                <div class="acciones-formulario">
+                    <button type="submit" id="btnGuardar">
+                        Registrar usuario
+                    </button>
+
+                    <button type="button" id="btnCancelar">
+                        Cancelar
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Controles de consulta -->
+        <section class="controles">
+
+            <button id="btnCargar">Cargar usuarios</button>
+
+            <input type="number" id="idUsuario"
+                   placeholder="Buscar por ID" min="1">
+
+            <button id="btnBuscar">Buscar</button>
+
+            <button id="btnLimpiar">Limpiar resultados</button>
+
+        </section>
+
+        <!-- Mensajes de éxito y error -->
+        <p id="mensaje" role="status"></p>
+
+        <!-- Contador de registros -->
+        <p id="totalUsuarios">Total de usuarios: 0</p>
+
+        <!-- Contenedor dinámico de usuarios -->
+        <section id="usuarios"></section>
+
+    </main>
+
+    <footer>
+        <p>Programación Web | Laboratorio API REST y CRUD</p>
+    </footer>
+
+</body>
+</html>
