@@ -12,7 +12,7 @@ const mensaje = document.querySelector("#mensaje");
 let usuarios = [];
 let usuariosCargados = false;
 let siguienteIdLocal = 11;
-
+let idsEliminados = [];
 // Función para mostrar mensajes
 const mostrarMensaje = (texto, tipo) => {
     mensaje.textContent = texto;
@@ -63,6 +63,16 @@ const mostrarUsuarios = (datos) => {
         });
 
         acciones.appendChild(btnEditar);
+        const btnEliminar = document.createElement("button");
+
+        btnEliminar.textContent = "Eliminar";
+        btnEliminar.className = "btn-eliminar";
+
+        btnEliminar.addEventListener("click", () => {
+            eliminarUsuario(usuario.id);
+        });
+
+        acciones.appendChild(btnEliminar);
         tarjeta.appendChild(acciones);
         contenedor.appendChild(tarjeta);
     });
@@ -108,7 +118,7 @@ const cargarUsuarios = () => {
         usuarios = [
             ...usuariosActualizados,
             ...usuariosLocales
-        ];
+        ].filter(usuario => !idsEliminados.includes(usuario.id));
 
             usuariosCargados = true;
 
@@ -410,3 +420,174 @@ const actualizarUsuario = (id, usuario) => {
             btnGuardar.disabled = false;
         });
 };
+
+// DELETE - Eliminar usuario
+const eliminarUsuario = (id) => {
+
+    if (btnGuardar.disabled) {
+        return;
+    }
+
+    const usuario = usuarios.find(registro => registro.id === id);
+
+    if (!usuario) {
+        mostrarMensaje("Usuario no encontrado.", "error");
+        return;
+    }
+
+    if (!confirm("¿Deseas eliminar este usuario?")) {
+        return;
+    }
+
+    const eliminarLocalmente = () => {
+
+        idsEliminados.push(id);
+
+        usuarios = usuarios.filter(registro => registro.id !== id);
+
+        if (Number(usuarioId.value) === id) {
+            restablecerFormulario();
+        }
+
+        mostrarUsuarios(usuarios);
+    };
+
+    // Usuarios creados temporalmente
+    if (usuario.creadoLocalmente) {
+
+        eliminarLocalmente();
+
+        mostrarMensaje(
+            "Usuario eliminado correctamente de forma local.",
+            "exito"
+        );
+
+        return;
+    }
+
+    mostrarMensaje("Eliminando usuario...", "info");
+
+    btnGuardar.disabled = true;
+
+    fetch(`${url}/${id}`, {
+        method: "DELETE"
+    })
+        .then(respuesta => {
+
+            console.log("DELETE - Estado HTTP:", respuesta.status);
+
+            if (!respuesta.ok) {
+                throw new Error("Error HTTP: " + respuesta.status);
+            }
+
+            return respuesta.json();
+        })
+        .then(datos => {
+
+            console.log("Respuesta DELETE:", datos);
+
+            eliminarLocalmente();
+
+            mostrarMensaje(
+                "Usuario eliminado correctamente.",
+                "exito"
+            );
+        })
+        .catch(error => {
+
+            console.error("Error al eliminar usuario:", error);
+
+            mostrarMensaje(
+                "No fue posible eliminar el usuario.",
+                "error"
+            );
+        })
+        .finally(() => {
+            btnGuardar.disabled = false;
+        });
+};
+
+// Elementos de búsqueda y limpieza
+const btnBuscar = document.querySelector("#btnBuscar");
+const btnLimpiar = document.querySelector("#btnLimpiar");
+const idUsuario = document.querySelector("#idUsuario");
+
+// READ - Buscar usuario por ID
+const buscarUsuario = () => {
+
+    const id = Number(idUsuario.value);
+
+    if (!Number.isInteger(id) || id <= 0) {
+        mostrarMensaje("Ingresa un ID válido.", "error");
+        return;
+    }
+
+    if (!usuariosCargados) {
+        mostrarMensaje("Primero debes cargar los usuarios.", "error");
+        return;
+    }
+
+    if (idsEliminados.includes(id)) {
+        mostrarUsuarios([]);
+        mostrarMensaje("El usuario fue eliminado.", "error");
+        return;
+    }
+
+    const usuarioLocal = usuarios.find(
+        usuario => usuario.id === id
+    );
+
+    if (usuarioLocal && usuarioLocal.creadoLocalmente) {
+
+        mostrarUsuarios([usuarioLocal]);
+        mostrarMensaje("Usuario encontrado localmente.", "exito");
+
+        return;
+    }
+
+    mostrarMensaje("Buscando usuario...", "info");
+
+    fetch(`${url}/${id}`, {
+        method: "GET"
+    })
+        .then(respuesta => {
+
+            console.log("GET por ID - Estado HTTP:", respuesta.status);
+
+            if (!respuesta.ok) {
+                throw new Error("Error HTTP: " + respuesta.status);
+            }
+
+            return respuesta.json();
+        })
+        .then(datos => {
+
+            mostrarUsuarios([usuarioLocal || datos]);
+
+            mostrarMensaje("Usuario encontrado correctamente.", "exito");
+        })
+        .catch(error => {
+
+            console.error("Error al buscar usuario:", error);
+
+            mostrarUsuarios([]);
+
+            mostrarMensaje("No fue posible encontrar el usuario.", "error");
+        });
+};
+
+// Limpiar resultados
+const limpiarResultados = () => {
+
+    mostrarUsuarios([]);
+
+    idUsuario.value = "";
+
+    restablecerFormulario();
+
+    mostrarMensaje("Resultados limpiados.", "info");
+};
+
+// Eventos
+btnBuscar.addEventListener("click", buscarUsuario);
+btnLimpiar.addEventListener("click", limpiarResultados);
