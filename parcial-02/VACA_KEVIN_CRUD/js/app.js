@@ -49,7 +49,21 @@ const mostrarUsuarios = (datos) => {
             parrafo.textContent = dato;
             tarjeta.appendChild(parrafo);
         });
+        // Contenedor de acciones
+        const acciones = document.createElement("div");
+        acciones.className = "acciones-usuario";
 
+        // Botón editar
+        const btnEditar = document.createElement("button");
+        btnEditar.textContent = "Editar";
+        btnEditar.className = "btn-editar";
+
+        btnEditar.addEventListener("click", () => {
+            editarUsuario(usuario);
+        });
+
+        acciones.appendChild(btnEditar);
+        tarjeta.appendChild(acciones);
         contenedor.appendChild(tarjeta);
     });
 };
@@ -80,7 +94,21 @@ const cargarUsuarios = () => {
                 usuario => usuario.creadoLocalmente
             );
 
-            usuarios = [...datos, ...usuariosLocales];
+            const usuariosActualizados = datos.map(usuario => {
+
+            const usuarioModificado = usuarios.find(
+                registro =>
+                    registro.id === usuario.id &&
+                    registro.modificadoLocalmente
+            );
+
+            return usuarioModificado || usuario;
+        });
+
+        usuarios = [
+            ...usuariosActualizados,
+            ...usuariosLocales
+        ];
 
             usuariosCargados = true;
 
@@ -212,13 +240,173 @@ formUsuario.addEventListener("submit", evento => {
         return;
     }
 
-    crearUsuario(usuario);
+    if (usuarioId.value) {
+
+        actualizarUsuario(
+            Number(usuarioId.value),
+            usuario
+        );
+
+    } else {
+
+        crearUsuario(usuario);
+    }
 });
 
 // Evento para cancelar el registro
 btnCancelar.addEventListener("click", () => {
 
+    if (btnGuardar.disabled) {
+        return;
+    }
+
+    restablecerFormulario();
+
+    mostrarMensaje("Operación cancelada.", "info");
+});
+const usuarioId = document.querySelector("#usuarioId");
+const tituloFormulario = document.querySelector("#tituloFormulario");
+
+// Cargar los datos del usuario en el formulario
+const editarUsuario = (usuario) => {
+
+    if (btnGuardar.disabled) {
+        return;
+    }
+
+    usuarioId.value = usuario.id;
+
+    document.querySelector("#nombre").value = usuario.name;
+    document.querySelector("#username").value = usuario.username;
+    document.querySelector("#email").value = usuario.email;
+    document.querySelector("#telefono").value = usuario.phone;
+    document.querySelector("#ciudad").value = usuario.address.city;
+    document.querySelector("#sitioWeb").value = usuario.website;
+
+    tituloFormulario.textContent = "Editar usuario";
+
+    btnGuardar.textContent = "Guardar cambios";
+
+    mostrarMensaje(
+        `Editando usuario con ID ${usuario.id}.`,
+        "info"
+    );
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+};
+
+
+// Restablecer el formulario
+const restablecerFormulario = () => {
+
     formUsuario.reset();
 
-    mostrarMensaje("Formulario limpiado.", "info");
-});
+    usuarioId.value = "";
+
+    tituloFormulario.textContent = "Registrar usuario";
+
+    btnGuardar.textContent = "Registrar usuario";
+};
+
+// Aplicar los cambios al arreglo local
+const aplicarActualizacion = (id, datos) => {
+
+    usuarios = usuarios.map(usuario => {
+
+        if (usuario.id === id) {
+
+            return {
+                ...usuario,
+                ...datos,
+                id: id,
+                address: {
+                    ...usuario.address,
+                    ...datos.address
+                },
+                modificadoLocalmente: true
+            };
+        }
+
+        return usuario;
+    });
+
+    mostrarUsuarios(usuarios);
+
+    restablecerFormulario();
+};
+
+// UPDATE - Actualizar usuario
+const actualizarUsuario = (id, usuario) => {
+
+    const usuarioActual = usuarios.find(
+        registro => registro.id === id
+    );
+
+    if (!usuarioActual) {
+
+        mostrarMensaje("Usuario no encontrado.", "error");
+
+        return;
+    }
+
+    // Los usuarios nuevos solamente existen en memoria
+    if (usuarioActual.creadoLocalmente) {
+
+        aplicarActualizacion(id, usuario);
+
+        mostrarMensaje(
+            "Usuario actualizado correctamente de forma local.",
+            "exito"
+        );
+
+        return;
+    }
+
+    mostrarMensaje("Actualizando usuario...", "info");
+
+    btnGuardar.disabled = true;
+
+    fetch(`${url}/${id}`, {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(usuario)
+    })
+        .then(respuesta => {
+
+            console.log("PATCH - Estado HTTP:", respuesta.status);
+
+            if (!respuesta.ok) {
+                throw new Error("Error HTTP: " + respuesta.status);
+            }
+
+            return respuesta.json();
+        })
+        .then(datos => {
+
+            console.log("Usuario actualizado:", datos);
+
+            aplicarActualizacion(id, datos);
+
+            mostrarMensaje(
+                "Usuario actualizado correctamente.",
+                "exito"
+            );
+        })
+        .catch(error => {
+
+            console.error("Error al actualizar usuario:", error);
+
+            mostrarMensaje(
+                "No fue posible actualizar el usuario.",
+                "error"
+            );
+        })
+        .finally(() => {
+            btnGuardar.disabled = false;
+        });
+};
