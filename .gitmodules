@@ -4,3 +4,6 @@
 [submodule "gestor-tareas"]
 	path = parcial-02/gestor-tareas
 	url = https://github.com/AndreaEst0/gestor-tareas.git
+[submodule "proyecto-fullstack"]
+	path = parcial-02/proyecto-fullstack
+	url = https://github.com/KevinV593/proyecto-fullstack.git
