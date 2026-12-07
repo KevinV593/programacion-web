@@ -1,0 +1,263 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f1f5f9;
+    color: #334155;
+}
+
+/* Encabezado */
+
+header {
+    background-color: #1e293b;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header h1 {
+    margin: 0 0 10px;
+}
+
+header p {
+    margin: 0;
+    color: #cbd5e1;
+}
+
+/* Contenido principal */
+
+main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Formulario */
+
+.seccion-formulario {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 25px;
+}
+
+.seccion-formulario h2 {
+    margin-top: 0;
+    color: #1e293b;
+}
+
+#formUsuario {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+input:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+}
+
+.acciones-formulario {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Botones */
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+#btnCancelar,
+#btnLimpiar {
+    background-color: #64748b;
+}
+
+#btnCancelar:hover,
+#btnLimpiar:hover {
+    background-color: #475569;
+}
+
+/* Controles de consulta */
+
+.controles {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#idUsuario {
+    width: 160px;
+}
+
+/* Mensajes */
+
+#mensaje:empty {
+    display: none;
+}
+
+#mensaje {
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.exito {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.info {
+    background-color: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+}
+
+/* Contador */
+
+#totalUsuarios {
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+/* Tarjetas de usuarios */
+
+#usuarios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+#usuarios article {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    overflow-wrap: anywhere;
+}
+
+#usuarios article h2 {
+    font-size: 20px;
+    color: #1e293b;
+    margin-top: 0;
+}
+
+#usuarios article p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#usuarios article a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+#usuarios article a:hover {
+    text-decoration: underline;
+}
+
+/* Acciones de cada usuario */
+
+.acciones-usuario {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.btn-editar {
+    background-color: #2563eb;
+}
+
+.btn-eliminar {
+    background-color: #dc2626;
+}
+
+.btn-eliminar:hover {
+    background-color: #b91c1c;
+}
+
+/* Pie de página */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Diseño responsive */
+
+@media (max-width: 768px) {
+    #formUsuario {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    #formUsuario {
+        grid-template-columns: 1fr;
+    }
+
+    .controles {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #idUsuario {
+        width: 100%;
+    }
+
+    #usuarios {
+        grid-template-columns: 1fr;
+    }
+}
