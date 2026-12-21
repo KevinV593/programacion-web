@@ -1,0 +1,93 @@
+@baseUrl = http://localhost:3000/api
+
+### Estado de la API
+GET {{baseUrl}}/health
+
+### Listar vuelos (página 1, 10 por página)
+GET {{baseUrl}}/vuelos?page=1&limit=10
+
+### Filtrar por origen y estado
+GET {{baseUrl}}/vuelos?origen=UIO&estado=programado
+
+### Filtrar por destino y rango de fechas
+GET {{baseUrl}}/vuelos?destino=PTY&desde=2026-12-20&hasta=2026-12-31
+
+### Obtener un vuelo por id
+GET {{baseUrl}}/vuelos/1
+
+### Crear vuelo (201)
+POST {{baseUrl}}/vuelos
+Content-Type: application/json
+
+{
+  "numero_vuelo": "LA9001",
+  "aerolinea": "LATAM Airlines",
+  "origen": "GYE",
+  "destino": "UIO",
+  "fecha_salida": "2026-12-28 08:00:00",
+  "fecha_llegada": "2026-12-28 08:55:00",
+  "estado": "programado",
+  "capacidad": 174,
+  "precio_base": 95.50
+}
+
+### Actualizar vuelo (200)
+PUT {{baseUrl}}/vuelos/1
+Content-Type: application/json
+
+{
+  "numero_vuelo": "LA1420",
+  "aerolinea": "LATAM Airlines",
+  "origen": "UIO",
+  "destino": "GYE",
+  "fecha_salida": "2026-12-22 07:00:00",
+  "fecha_llegada": "2026-12-22 07:55:00",
+  "estado": "en_vuelo",
+  "capacidad": 174,
+  "precio_base": 99.90
+}
+
+### Eliminar vuelo (200)
+DELETE {{baseUrl}}/vuelos/10
+
+### Estadísticas
+GET {{baseUrl}}/estadisticas
+
+### ---------- Casos de error ----------
+
+### Error 400: datos inválidos (formato, origen = destino, fechas incoherentes, capacidad 0)
+POST {{baseUrl}}/vuelos
+Content-Type: application/json
+
+{
+  "numero_vuelo": "ABC12",
+  "aerolinea": "",
+  "origen": "UIO",
+  "destino": "UIO",
+  "fecha_salida": "2026-12-28 10:00:00",
+  "fecha_llegada": "2026-12-28 09:00:00",
+  "estado": "volando",
+  "capacidad": 0,
+  "precio_base": -5
+}
+
+### Error 409: numero_vuelo duplicado
+POST {{baseUrl}}/vuelos
+Content-Type: application/json
+
+{
+  "numero_vuelo": "LA1420",
+  "aerolinea": "LATAM Airlines",
+  "origen": "UIO",
+  "destino": "GYE",
+  "fecha_salida": "2026-12-29 07:00:00",
+  "fecha_llegada": "2026-12-29 07:55:00",
+  "capacidad": 174,
+  "precio_base": 89.90
+}
+
+### Error 404: vuelo inexistente
+GET {{baseUrl}}/vuelos/9999
+
+### Error 400: id inválido
+GET {{baseUrl}}/vuelos/abc
