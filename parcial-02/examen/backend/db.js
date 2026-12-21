@@ -9,7 +9,8 @@ const pool = mysql.createPool({
   database: process.env.DB_NAME,
   waitForConnections: true,
   connectionLimit: 10,
-  dateStrings: true
+  dateStrings: true,
+  allowPublicKeyRetrieval: true // necesario para MySQL 8 sin SSL (entorno local/Docker)
 });
 
 module.exports = pool;
